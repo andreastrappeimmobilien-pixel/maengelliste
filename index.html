@@ -175,6 +175,8 @@
   .tag-fehlt{ background:var(--fehlt-bg); color:var(--fehlt); }
   .tag-verbesserung{ background:var(--verbesserung-bg); color:var(--verbesserung); }
   .tag-offen{ background:var(--offen-bg); color:var(--offen); }
+  .tag-bearbeitung{ background:#FFF1D6; color:#8A5A00; }
+  .filter-chip[data-status="In Bearbeitung"][aria-pressed="true"]{ background:#8A5A00; border-color:#8A5A00; color:#fff; }
   .tag-geloest{ background:var(--geloest-bg); color:var(--geloest); text-decoration:line-through; }
   .tag-kueche{ background:var(--kueche-bg); color:var(--kueche); }
   .tag-bad{ background:var(--bad-bg); color:var(--bad); }
@@ -291,7 +293,7 @@
       <h1>Mängelliste FeWoZauber</h1>
       <p>Ferienwohnungen &amp; Pension, Schwerin</p>
     </div>
-    <div class="stand">Stand: 29.11.2026</div>
+    <div class="stand">Stand: 03.12.2026</div>
   </header>
 
   <div class="toolbar">
@@ -303,6 +305,7 @@
     <div class="chip-group" id="status-filters" role="group" aria-label="Nach Status filtern">
       <span class="chip-group-label">Status</span>
       <button class="filter-chip" data-status="Offen" aria-pressed="false">Offen</button>
+      <button class="filter-chip" data-status="In Bearbeitung" aria-pressed="false">In Bearbeitung</button>
       <button class="filter-chip" data-status="Gelöst" aria-pressed="false">Gelöst</button>
     </div>
     <div class="chip-group" id="bereich-filters" role="group" aria-label="Nach Bereich filtern">
@@ -481,7 +484,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "Sven angefragt, noch offen",
-    "offenTage": 122
+    "offenTage": 126
   },
   {
     "id": "FEWO1_00",
@@ -497,7 +500,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "offen",
-    "offenTage": 101
+    "offenTage": 105
   },
   {
     "id": "FEWO2_00",
@@ -513,7 +516,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "offen",
-    "offenTage": 134
+    "offenTage": 138
   },
   {
     "id": "FEWO2_01",
@@ -529,7 +532,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "offen (alt, unklar ob erledigt)",
-    "offenTage": 191
+    "offenTage": 195
   },
   {
     "id": "PETERMAENNCHEN_00",
@@ -545,7 +548,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "gelöst",
-    "offenTage": 165
+    "offenTage": 169
   },
   {
     "id": "HIDDENSEE_00",
@@ -561,7 +564,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "ungeklärt, ob seither behoben",
-    "offenTage": 126
+    "offenTage": 130
   },
   {
     "id": "MECKLENBURG_00",
@@ -577,7 +580,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "offen",
-    "offenTage": 112
+    "offenTage": 116
   },
   {
     "id": "MECKLENBURG_01",
@@ -593,7 +596,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "Jacqueline hat geantwortet, Prüfung zugesagt – noch offen. Jacqueline bestätigt 23.09.2026 erneut: weiterhin defekt, zusätzlich Lebensmittel eines Gastes verdorben, siehe MECKLENBURG_18",
-    "offenTage": 91
+    "offenTage": 95
   },
   {
     "id": "MECKLENBURG_02",
@@ -609,7 +612,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "Jacqueline hat geantwortet, Prüfung zugesagt – noch offen. Jacqueline bestätigt 23.09.2026 erneut: zusätzlich Low-Salt-Warnung, Gerät funktioniert offenbar generell nicht richtig",
-    "offenTage": 91
+    "offenTage": 95
   },
   {
     "id": "MECKLENBURG_03",
@@ -625,7 +628,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "Jacqueline hat geantwortet, Prüfung zugesagt – noch offen",
-    "offenTage": 91
+    "offenTage": 95
   },
   {
     "id": "MECKLENBURG_04",
@@ -641,7 +644,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "Jacqueline hat geantwortet, Prüfung zugesagt – noch offen",
-    "offenTage": 91
+    "offenTage": 95
   },
   {
     "id": "MECKLENBURG_05",
@@ -657,7 +660,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "Jacqueline hat geantwortet, Prüfung zugesagt – noch offen",
-    "offenTage": 91
+    "offenTage": 95
   },
   {
     "id": "MECKLENBURG_06",
@@ -673,7 +676,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "Jacqueline hat geantwortet, Prüfung zugesagt – noch offen",
-    "offenTage": 91
+    "offenTage": 95
   },
   {
     "id": "MECKLENBURG_07",
@@ -689,7 +692,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "Jacqueline hat geantwortet, Prüfung zugesagt – noch offen",
-    "offenTage": 91
+    "offenTage": 95
   },
   {
     "id": "STRELITZ_00",
@@ -705,7 +708,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "offen",
-    "offenTage": 91
+    "offenTage": 95
   },
   {
     "id": "STRELITZ_01",
@@ -721,7 +724,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "offen",
-    "offenTage": 91
+    "offenTage": 95
   },
   {
     "id": "STRELITZ_02",
@@ -737,7 +740,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "offen",
-    "offenTage": 91
+    "offenTage": 95
   },
   {
     "id": "USEDOM_00",
@@ -753,7 +756,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "offen",
-    "offenTage": 91
+    "offenTage": 95
   },
   {
     "id": "USEDOM_01",
@@ -769,7 +772,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "offen",
-    "offenTage": 91
+    "offenTage": 95
   },
   {
     "id": "USEDOM_02",
@@ -785,7 +788,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "offen",
-    "offenTage": 91
+    "offenTage": 95
   },
   {
     "id": "USEDOM_03",
@@ -801,7 +804,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "offen",
-    "offenTage": 91
+    "offenTage": 95
   },
   {
     "id": "USEDOM_04",
@@ -817,7 +820,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "offen",
-    "offenTage": 91
+    "offenTage": 95
   },
   {
     "id": "USEDOM_05",
@@ -833,7 +836,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "offen",
-    "offenTage": 91
+    "offenTage": 95
   },
   {
     "id": "USEDOM_06",
@@ -849,7 +852,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "offen",
-    "offenTage": 91
+    "offenTage": 95
   },
   {
     "id": "FRANZ_00",
@@ -865,7 +868,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "offen",
-    "offenTage": 97
+    "offenTage": 101
   },
   {
     "id": "FRIEDRICH_00",
@@ -897,7 +900,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "offen – evtl. Anleitung verbessern",
-    "offenTage": 90
+    "offenTage": 94
   },
   {
     "id": "FEWO3_00",
@@ -913,7 +916,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "Andreas hat Prüfung/Reparatur zugesagt, noch offen",
-    "offenTage": 108
+    "offenTage": 112
   },
   {
     "id": "STRELITZ_03",
@@ -929,7 +932,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "offen (alt, unklar ob erledigt)",
-    "offenTage": 174
+    "offenTage": 178
   },
   {
     "id": "FRANZ_01",
@@ -945,7 +948,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "offen (alt, unklar ob erledigt)",
-    "offenTage": 192
+    "offenTage": 196
   },
   {
     "id": "FRANZ_02",
@@ -961,7 +964,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "offen (alt, unklar ob erledigt)",
-    "offenTage": 192
+    "offenTage": 196
   },
   {
     "id": "FRANZ_03",
@@ -977,7 +980,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "offen (alt, unklar ob erledigt)",
-    "offenTage": 192
+    "offenTage": 196
   },
   {
     "id": "FRANZ_04",
@@ -993,7 +996,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "offen (alt, unklar ob erledigt)",
-    "offenTage": 192
+    "offenTage": 196
   },
   {
     "id": "FEWO2_02",
@@ -1009,7 +1012,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "Seit Monaten wiederkehrend, nicht dauerhaft behoben",
-    "offenTage": 212
+    "offenTage": 216
   },
   {
     "id": "PETERMAENNCHEN_01",
@@ -1025,7 +1028,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "Andreas hat Prüfung nach Auszug zugesagt, noch offen",
-    "offenTage": 92
+    "offenTage": 96
   },
   {
     "id": "PETERMAENNCHEN_02",
@@ -1041,7 +1044,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "Andreas hat Prüfung nach Auszug zugesagt, noch offen",
-    "offenTage": 92
+    "offenTage": 96
   },
   {
     "id": "PETERMAENNCHEN_03",
@@ -1057,7 +1060,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "Andreas hat Prüfung zugesagt, noch offen",
-    "offenTage": 92
+    "offenTage": 96
   },
   {
     "id": "PETERMAENNCHEN_04",
@@ -1073,7 +1076,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "Andreas hat Prüfung zugesagt, noch offen",
-    "offenTage": 92
+    "offenTage": 96
   },
   {
     "id": "PETERMAENNCHEN_05",
@@ -1089,7 +1092,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "Andreas bestätigt defekt, kümmert sich \"schnellstmöglich\", noch offen",
-    "offenTage": 92
+    "offenTage": 96
   },
   {
     "id": "PETERMAENNCHEN_06",
@@ -1105,7 +1108,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "offen",
-    "offenTage": 92
+    "offenTage": 96
   },
   {
     "id": "FEWO5_00",
@@ -1121,7 +1124,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "offen",
-    "offenTage": 101
+    "offenTage": 105
   },
   {
     "id": "FEWO5_01",
@@ -1137,7 +1140,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "offen; Mängelmanager: erneut gemeldet 10.11.2026 von Gast N. Zemanek (Aufenthalt Mo 09.11. bis Do 12.11.2026, Xentra): Licht im Eingangsbereich defekt, Sicherungen sind drin, für Gast kein Problem",
-    "offenTage": 101
+    "offenTage": 105
   },
   {
     "id": "FEWO5_02",
@@ -1153,7 +1156,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "offen",
-    "offenTage": 97
+    "offenTage": 101
   },
   {
     "id": "FEWO5_03",
@@ -1169,7 +1172,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "offen",
-    "offenTage": 97
+    "offenTage": 101
   },
   {
     "id": "FEWO5_04",
@@ -1185,7 +1188,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "offen",
-    "offenTage": 97
+    "offenTage": 101
   },
   {
     "id": "MECKLENBURG_08",
@@ -1201,7 +1204,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "Andreas hat sich entschuldigt, noch offen",
-    "offenTage": 99
+    "offenTage": 103
   },
   {
     "id": "MECKLENBURG_09",
@@ -1217,7 +1220,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "Andreas hat sich entschuldigt, noch offen",
-    "offenTage": 99
+    "offenTage": 103
   },
   {
     "id": "MECKLENBURG_10",
@@ -1233,7 +1236,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "Andreas hat sich entschuldigt, noch offen",
-    "offenTage": 99
+    "offenTage": 103
   },
   {
     "id": "FEWO4_00",
@@ -1249,7 +1252,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "offen",
-    "offenTage": 102
+    "offenTage": 106
   },
   {
     "id": "FEWO4_01",
@@ -1265,7 +1268,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "offen",
-    "offenTage": 102
+    "offenTage": 106
   },
   {
     "id": "FEWO4_02",
@@ -1281,7 +1284,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "offen. Jacqueline bestätigt 23.09.2026 erneut: Netzwerk \"Kloster 20\" wird nicht angezeigt, ein Gast sieht nur einen Balken, Router im Objekt nicht auffindbar (kein Reset möglich)",
-    "offenTage": 102
+    "offenTage": 106
   },
   {
     "id": "FEWO4_03",
@@ -1297,7 +1300,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "offen",
-    "offenTage": 102
+    "offenTage": 106
   },
   {
     "id": "FEWO4_04",
@@ -1313,7 +1316,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "offen",
-    "offenTage": 113
+    "offenTage": 117
   },
   {
     "id": "FEWO4_05",
@@ -1329,7 +1332,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "offen",
-    "offenTage": 113
+    "offenTage": 117
   },
   {
     "id": "FEWO4_06",
@@ -1345,7 +1348,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "offen",
-    "offenTage": 113
+    "offenTage": 117
   },
   {
     "id": "FEWO4_07",
@@ -1361,7 +1364,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "offen",
-    "offenTage": 118
+    "offenTage": 122
   },
   {
     "id": "DOMSCHLOSS_04",
@@ -1377,7 +1380,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "offen",
-    "offenTage": 155
+    "offenTage": 159
   },
   {
     "id": "FEWO3_01",
@@ -1393,7 +1396,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "offen",
-    "offenTage": 160
+    "offenTage": 164
   },
   {
     "id": "DOMSCHLOSS_05",
@@ -1409,7 +1412,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "offen",
-    "offenTage": 188
+    "offenTage": 192
   },
   {
     "id": "STRELITZ_04",
@@ -1425,7 +1428,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "offen",
-    "offenTage": 198
+    "offenTage": 202
   },
   {
     "id": "PETERMAENNCHEN_07",
@@ -1441,7 +1444,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "offen",
-    "offenTage": 203
+    "offenTage": 207
   },
   {
     "id": "PETERMAENNCHEN_08",
@@ -1457,7 +1460,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "offen",
-    "offenTage": 203
+    "offenTage": 207
   },
   {
     "id": "PETERMAENNCHEN_09",
@@ -1473,7 +1476,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "Andreas hat den Hinweis aufgenommen, noch offen",
-    "offenTage": 92
+    "offenTage": 96
   },
   {
     "id": "FEWO2_03",
@@ -1489,7 +1492,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "offen",
-    "offenTage": 86
+    "offenTage": 90
   },
   {
     "id": "FRANZ_05",
@@ -1505,7 +1508,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "Andreas hat mit Eigentümer gesprochen, heute keine Besserung zu erwarten, Preisnachlass bei Bedarf angeboten – noch offen",
-    "offenTage": 86
+    "offenTage": 90
   },
   {
     "id": "FRANZ_06",
@@ -1521,7 +1524,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "offen",
-    "offenTage": 86
+    "offenTage": 90
   },
   {
     "id": "FRANZ_07",
@@ -1537,7 +1540,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "offen",
-    "offenTage": 86
+    "offenTage": 90
   },
   {
     "id": "FEWO2_04",
@@ -1553,7 +1556,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "Antwort im Thread erhalten (\"gern geschehen\"), ob Stühle geliefert wurden nicht ersichtlich – offen",
-    "offenTage": 84
+    "offenTage": 88
   },
   {
     "id": "FRANZ_08",
@@ -1569,7 +1572,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "offen",
-    "offenTage": 82
+    "offenTage": 86
   },
   {
     "id": "FRANZ_09",
@@ -1585,7 +1588,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "offen",
-    "offenTage": 82
+    "offenTage": 86
   },
   {
     "id": "FEWO2_05",
@@ -1617,7 +1620,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "offen",
-    "offenTage": 78
+    "offenTage": 82
   },
   {
     "id": "FEWO2_06",
@@ -1633,7 +1636,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "offen",
-    "offenTage": 78
+    "offenTage": 82
   },
   {
     "id": "STRELITZ_05",
@@ -1649,7 +1652,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "offen",
-    "offenTage": 76
+    "offenTage": 80
   },
   {
     "id": "FEWO2_07",
@@ -1665,7 +1668,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "offen",
-    "offenTage": 67
+    "offenTage": 71
   },
   {
     "id": "FEWO2_08",
@@ -1681,7 +1684,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "Andreas hat Prüfung zugesagt, noch offen",
-    "offenTage": 70
+    "offenTage": 74
   },
   {
     "id": "VORPOMMERN_00",
@@ -1697,7 +1700,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "Andreas/Jacqueline haben Prüfung zugesagt, noch offen",
-    "offenTage": 75
+    "offenTage": 79
   },
   {
     "id": "MECKLENBURG_12",
@@ -1713,7 +1716,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "offen",
-    "offenTage": 67
+    "offenTage": 71
   },
   {
     "id": "MECKLENBURG_13",
@@ -1729,7 +1732,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "offen",
-    "offenTage": 67
+    "offenTage": 71
   },
   {
     "id": "MECKLENBURG_14",
@@ -1745,7 +1748,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "ggf. gleiche Ursache wie MECKLENBURG_10 (Rollo im Wohnbereich), separat gemeldet",
-    "offenTage": 67
+    "offenTage": 71
   },
   {
     "id": "MECKLENBURG_15",
@@ -1761,7 +1764,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "offen",
-    "offenTage": 67
+    "offenTage": 71
   },
   {
     "id": "MECKLENBURG_16",
@@ -1777,7 +1780,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "offen",
-    "offenTage": 67
+    "offenTage": 71
   },
   {
     "id": "MECKLENBURG_17",
@@ -1793,7 +1796,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "offen",
-    "offenTage": 67
+    "offenTage": 71
   },
   {
     "id": "MECKLENBURG_18",
@@ -1809,7 +1812,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "Zusammenhang mit MECKLENBURG_01 (Kühlschrank kühlt nicht/riecht) – Erstattungsfrage noch offen, Andreas' Entscheidung nötig",
-    "offenTage": 67
+    "offenTage": 71
   },
   {
     "id": "FEWO2_09",
@@ -1825,7 +1828,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "offen",
-    "offenTage": 67
+    "offenTage": 71
   },
   {
     "id": "FEWO2_10",
@@ -1841,7 +1844,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "offen",
-    "offenTage": 67
+    "offenTage": 71
   },
   {
     "id": "FEWO2_11",
@@ -1857,7 +1860,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "offen",
-    "offenTage": 67
+    "offenTage": 71
   },
   {
     "id": "FEWO2_12",
@@ -1873,7 +1876,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "offen",
-    "offenTage": 67
+    "offenTage": 71
   },
   {
     "id": "FEWO2_13",
@@ -1889,7 +1892,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "offen",
-    "offenTage": 67
+    "offenTage": 71
   },
   {
     "id": "FEWO2_14",
@@ -1905,7 +1908,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "offen",
-    "offenTage": 67
+    "offenTage": 71
   },
   {
     "id": "FEWO2_15",
@@ -1921,7 +1924,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "offen",
-    "offenTage": 67
+    "offenTage": 71
   },
   {
     "id": "PFAFFENTEICH1_00",
@@ -1937,7 +1940,7 @@ const DATEN = [
     "status": "Offen",
     "zugewiesen": "Person-Finden",
     "notiz": "Dringend: Gast bis Mo 30.11.2026 vor Ort. Gastnachricht 27.11.2026 11:22 Uhr; Anfragemanager hat Eingangsbestätigung in Gäste-Freigabe gelegt. Andreas per Telegram informiert. Nachtrag 27.11.2026 13:10 Uhr (Xentra, frisch gelesen): Tipp „mind. Stufe 3“ von 12:42 Uhr hat nicht geholfen, Heizkörper in Küche, Bad und Schlafzimmer auch auf Stufe 4/5 nicht warm. Bedienfehler ausgeschlossen, Behebung vor Ort nötig. Nachtrag 28.11.2026 10:21 Uhr (Xentra/CHECK24, frisch gelesen): nach Pumpen-Einstellung vom 27.11. Küche weiter gar nicht warm, Schlafzimmer warm, aber gluckert (Entlüften nötig), Bad nur erste Rippen lauwarm. Nachtrag 29.11.2026 10:47 Uhr (Xentra/CHECK24, frisch gelesen, 4. Meldung): an der Heizungssituation hat sich nach Jacquelines Pumpen-Check vom 28.11. nichts geändert, zusätzlich gluckert jetzt der Heizkörper im Wohnzimmer (Entlüften nötig). Gast weiter vor Ort bis Mo 30.11.2026, 10:00.",
-    "offenTage": 2
+    "offenTage": 6
   },
   {
     "id": "PFAFFENTEICH1_01",
@@ -1952,7 +1955,135 @@ const DATEN = [
     "gemeldetAm": "2026-11-29",
     "status": "Offen",
     "zugewiesen": "Person-Finden",
-    "notiz": "Gast So 29.11.2026 19:19 Uhr, Pfaffenteich 1, Aufenthalt bis Mo 30.11.2026. Freigabe-Karte V0029. Gleiche Gästin wie Heizungs-Mangel PFAFFENTEICH1_00.",
+    "notiz": "Gast So 29.11.2026 19:19 Uhr, Pfaffenteich 1, Aufenthalt bis Mo 30.11.2026. Freigabe-Karte V0029. Gleiche Gästin wie Heizungs-Mangel PFAFFENTEICH1_00. Nachtrag So 29.11.2026 20:35 Uhr (Xentra/CHECK24): Stecker-Neustart zweimal gemacht, Fernseher meldet weiter „Verbinden nicht möglich“. Selbsthilfe ohne Erfolg, Prüfung von Router/WLAN vor Ort nötig.",
+    "offenTage": 4
+  },
+  {
+    "id": "DOMOASE_00",
+    "objekt": "Domhof",
+    "wohnung": "Dom Oase",
+    "bereich": "Technik & Elektro",
+    "kategorie": "Defekt",
+    "aufwand": null,
+    "mangel": "Fernseher/MagentaTV: Fehlermeldung beim Start, auch nach Neustart (Stecker ziehen) kein Live-TV",
+    "gemeldetVon": "A. R. (. Xentra/Booking)",
+    "aufenthalt": "–",
+    "gemeldetAm": "2026-11-29",
+    "status": "Offen",
+    "zugewiesen": "Person-Finden",
+    "notiz": "So 29.11.2026, Aufenthalt 29.11.–03.12.2026, Buchung 5880685590; Gast hat Foto der Fehlermeldung, kann es im Portal nicht anhängen",
+    "offenTage": 4
+  },
+  {
+    "id": "DOMOASE_01",
+    "objekt": "Domhof 6",
+    "wohnung": "Dom Oase",
+    "bereich": "Technik & Elektro",
+    "kategorie": "Defekt",
+    "aufwand": null,
+    "mangel": "Fernseher zeigt 'Kein Signal', MagentaTV/Live TV startet nicht (Neustart durch Gast ohne Erfolg)",
+    "gemeldetVon": "A. R. (. Xentra/Booking.com)",
+    "aufenthalt": "–",
+    "gemeldetAm": "2026-11-29",
+    "status": "Offen",
+    "zugewiesen": "Person-Finden",
+    "notiz": "So 29.11.2026, Aufenthalt 29.11. bis 03.12.2026, Booking 5880685590; Gast hat Stecker gezogen und Eingang gewechselt, HDMI-ARC-Einstellung unklar",
+    "offenTage": 4
+  },
+  {
+    "id": "DOMSCHLOSS_06",
+    "objekt": "Domhof",
+    "wohnung": "Dom Schloss",
+    "bereich": "Gebäude & Sonstiges",
+    "kategorie": "Defekt",
+    "aufwand": null,
+    "mangel": "Keine Mülltonnen im Müllraum (Keller), Gast musste Müll dort abstellen",
+    "gemeldetVon": "J. C. (. Xentra/Booking)",
+    "aufenthalt": "–",
+    "gemeldetAm": "2026-11-30",
+    "status": "Offen",
+    "zugewiesen": "Person-Finden",
+    "notiz": "Mo 30.11.2026, Abreise nach Aufenthalt 26.11. bis 30.11.2026, Gast hat zweimal geschaut und Raum fotografiert; Reinigung: abgestellten Müll entsorgen",
+    "offenTage": 3
+  },
+  {
+    "id": "DOMSPATZ_00",
+    "objekt": "Domhof 6",
+    "wohnung": "Dom Spatz",
+    "bereich": "Bad",
+    "kategorie": "Defekt",
+    "aufwand": null,
+    "mangel": "Kein Warmwasser in der Wohnung",
+    "gemeldetVon": "V. P. (. Xentra/Booking.com)",
+    "aufenthalt": "–",
+    "gemeldetAm": "2026-11-30",
+    "status": "Offen",
+    "zugewiesen": "Person-Finden",
+    "notiz": "Mo 30.11.2026, 17:18 Uhr gemeldet, Aufenthalt Mo 30.11. bis Mi 02.12.2026, Buchung 6472933115",
+    "offenTage": 3
+  },
+  {
+    "id": "DOMSUITE_00",
+    "objekt": "Domhof",
+    "wohnung": "Dom Suite",
+    "bereich": "Technik & Elektro",
+    "kategorie": "Defekt",
+    "aufwand": null,
+    "mangel": "Magenta-TV-Fernbedienung funktioniert nicht, Gast fragt nach Ersatzbatterien",
+    "gemeldetVon": "C. B. (. Xentra)",
+    "aufenthalt": "–",
+    "gemeldetAm": "2026-11-30",
+    "status": "Offen",
+    "zugewiesen": "Person-Finden",
+    "notiz": "Mo 30.11.2026, Aufenthalt Mo 30.11. bis Do 03.12.2026",
+    "offenTage": 3
+  },
+  {
+    "id": "DOMSUITE_01",
+    "objekt": "Domhof",
+    "wohnung": "Dom Suite",
+    "bereich": "Gebäude & Sonstiges",
+    "kategorie": "Defekt",
+    "aufwand": null,
+    "mangel": "Heizungen alle kalt, Wohnung wird nicht warm",
+    "gemeldetVon": "C. B. (. Xentra/Mail)",
+    "aufenthalt": "–",
+    "gemeldetAm": "2026-11-30",
+    "status": "Offen",
+    "zugewiesen": "Person-Finden",
+    "notiz": "Gemeldet Mo 30.11.2026 21:14 Uhr, Aufenthalt 30.11. bis 03.12.2026, 3 Pers., Gast vor Ort",
+    "offenTage": 3
+  },
+  {
+    "id": "DOMSUITE_02",
+    "objekt": "Domhof 6",
+    "wohnung": "Dom Suite",
+    "bereich": "Technik & Elektro",
+    "kategorie": "Defekt",
+    "aufwand": null,
+    "mangel": "Heizung regelt nicht richtig: nach Ausfall der Fernsteuerung laufen Heizkörper auf Maximum, abwechselnd heiß und kalt, Wohnung wird schwer warm",
+    "gemeldetVon": "C. B. (. Xentra/Mail)",
+    "aufenthalt": "–",
+    "gemeldetAm": "2026-12-01",
+    "status": "Offen",
+    "zugewiesen": "Person-Finden",
+    "notiz": "Di 01.12.2026, Aufenthalt Mo 30.11. bis Do 03.12.2026, 3 Personen, Gast hat Foto vom Router/Stick geschickt; Fernzugriff auf Heizungen war am 30.11. weg",
+    "offenTage": 2
+  },
+  {
+    "id": "FEWO4_08",
+    "objekt": "Klosterstr.",
+    "wohnung": "Fewo 4",
+    "bereich": "Technik & Elektro",
+    "kategorie": "Defekt",
+    "aufwand": null,
+    "mangel": "WLAN funktioniert nicht, Router zeigt nur rote Leuchte, Neustart hilft nicht",
+    "gemeldetVon": "S. M. (. Xentra/Mail)",
+    "aufenthalt": "–",
+    "gemeldetAm": "2026-12-03",
+    "status": "In Bearbeitung",
+    "zugewiesen": "Person-Finden",
+    "notiz": "Gemeldet Do 03.12.2026, 09:07 Uhr; Aufenthalt 02.12.–06.12.2026; Buchung 052b60b7; Andreas: Do 03.12.2026: Eigentümer schaut heute nach dem Internet, Gast per Xentra informiert (klingelt vorher)",
     "offenTage": 0
   }
 ];
@@ -1961,7 +2092,7 @@ const KATEGORIE_KLASSE = {"Defekt":"defekt", "Verbesserung":"verbesserung"};
 function fmtH(h){
   return (h === null || h === undefined) ? "–" : String(h).replace(".", ",") + " h";
 }
-const STATUS_KLASSE = {"Offen":"offen", "Gelöst":"geloest"};
+const STATUS_KLASSE = {"Offen":"offen", "In Bearbeitung":"bearbeitung", "Gelöst":"geloest"};
 const BEREICH_KURZ = {"Technik & Elektro":"Technik", "Möbel & Einrichtung":"Möbel", "Gebäude & Sonstiges":"Gebäude"};
 const BEREICH_KLASSE = {"Küche":"kueche", "Bad":"bad", "Technik & Elektro":"technik", "Möbel & Einrichtung":"moebel", "Gebäude & Sonstiges":"gebaeude"};
 
@@ -2038,7 +2169,7 @@ function rowHTML(d){
   const teile = [];
   if(zeitraumM) teile.push(zeitraumM[1] + "." + zeitraumM[2] + " - " + zeitraumM[3]);
   teile.push("gemeldet: " + fmtDate(d.gemeldetAm));
-  teile.push(d.status === "Offen" && d.offenTage !== null && d.offenTage !== undefined ? d.offenTage + "d offen" : d.status);
+  teile.push(d.status === "Offen" && d.offenTage !== null && d.offenTage !== undefined ? d.offenTage + "d offen" : (d.status === "In Bearbeitung" && d.offenTage != null ? "in Bearbeitung, " + d.offenTage + "d" : d.status));
   const infoZeile = '<span class="subline">' + esc(teile.join(" - ")) + '</span>';
   return '<tr>' +
     '<td class="col-id" data-label="ID"><span class="val">' + esc(d.id) + '</span></td>' +
@@ -2064,7 +2195,7 @@ function render(){
     const zeilen = filtered
       .filter(d => d.objekt === objekt)
       .sort(vergleiche);
-    const stunden = zeilen.filter(d => d.status === "Offen").reduce((sum, d) => sum + (d.aufwand || 0), 0);
+    const stunden = zeilen.filter(d => d.status !== "Gelöst").reduce((sum, d) => sum + (d.aufwand || 0), 0);
     html += groupHeaderHTML(objekt, zeilen.length, Math.round(stunden * 100) / 100) + zeilen.map(rowHTML).join("");
   });
   document.getElementById("tbody").innerHTML = html;
